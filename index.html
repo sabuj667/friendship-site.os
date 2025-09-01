@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Friendship Corner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+    }
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+      width: 80%;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ffdd57;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="step1">
+    <h1>🤝 বন্ধুত্বের দোরগোড়ায় স্বাগতম!</h1>
+    <p>প্রথমে তোমার নাম লিখো:</p>
+    <input type="text" id="name" placeholder="তোমার নাম লিখো" />
+    <br>
+    <button onclick="goToPassword()">Next</button>
+  </div>
+
+  <div class="card" id="step2" style="display:none;">
+    <h1 id="welcome"></h1>
+    <p>এখন সঠিক পাসওয়ার্ড দাও:</p>
+    <input type="password" id="password" placeholder="Password" />
+    <br>
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+
+  <div class="card" id="step3" style="display:none;">
+    <h1>🌟 Special Friend 🌟</h1>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let userName = "";
+
+    function goToPassword() {
+      userName = document.getElementById("name").value;
+      if(userName === "") {
+        alert("দয়া করে নাম লিখো 🙂");
+        return;
+      }
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+      document.getElementById("welcome").innerText = userName + ", স্বাগতম!";
+    }
+
+    function checkPassword() {
+      let pwd = document.getElementById("password").value;
+      if(pwd === "S") {
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "block";
+        document.getElementById("message").innerHTML =
+          "⭐ প্রিয় " + userName + ",<br>" +
+          "তোমার বন্ধুত্ব আমার কাছে অনেক মূল্যবান।<br>" +
+          "🌈 সবসময় হাসিখুশি থেকো,<br>" +
+          "💫 তোমার জীবন আলোয় ভরে উঠুক।<br>" +
+          "🫶 আমি সবসময় আছি তোমার পাশে।";
+      } else {
+        alert("❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করো।");
+      }
+    }
+  </script>
+</body>
+</html>
